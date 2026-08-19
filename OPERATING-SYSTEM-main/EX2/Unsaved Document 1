@@ -1,5 +1,5 @@
 Script started on Friday 24 July 2026 03:33:20 PM IST
-[?1034h[24bcs179@mepcolinux EX2]$cat P1.c
+[?1034h[24bcs154@mepcolinux EX2]$cat P1.c
 #include <stdio.h>
 #include <unistd.h>
 #include <sys/types.h>
@@ -75,11 +75,11 @@ int main()
 }
 
 
-[24bcs179@mepcolinux EX2]$./a.out
+[24bcs154@mepcolinux EX2]$./a.out
 Child: Enter a number: 6
 Parent: Received number = 6
 6 is NOT a power of 3.
-[24bcs179@mepcolinux EX2]$./a.out
+[24bcs154@mepcolinux EX2]$./a.out
 Child: Enter a number: 27
 Parent: Received number = 27
 27 is a power of 3.
@@ -181,7 +181,7 @@ Parent: Enter a string: sai_sabarish25
 
 Parent: The entered string is VALID.
 Password satisfies all conditions.
-[24bcs179@mepcolinux EX2]$exit
+[24bcs154@mepcolinux EX2]$exit
 exit
 
 Script done on Friday 24 July 2026 03:34:10 PM IST
