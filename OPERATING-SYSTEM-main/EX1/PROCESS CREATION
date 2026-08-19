@@ -1,5 +1,5 @@
 Script started on Friday 17 July 2026 03:21:19 PM IST
-[?1034h[24bcs179@mepcolinux EX1]$cat LinearHierarchy.c
+[?1034h[24bcs154@mepcolinux EX1]$cat LinearHierarchy.c
 #include <stdio.h>
 #include <unistd.h>
 #include <sys/wait.h>
@@ -25,14 +25,14 @@ int main() {
     
     return 0;
 }
-[24bcs179@mepcolinux EX1]$gcc LinearHierarchy.c
-[24bcs179@mepcolinux EX1]$./a.out
+[24bcs154@mepcolinux EX1]$gcc LinearHierarchy.c
+[24bcs154@mepcolinux EX1]$./a.out
 Inside P2 (Child)
 My PID is: 8637
 My Parent's PID is: 8636
 Inside P1 (Parent)
 My PID is: 8636
-[24bcs179@mepcolinux EX1]$cat LinearHierarchy2.c
+[24bcs154@mepcolinux EX1]$cat LinearHierarchy2.c
 #include <stdio.h>
 #include <unistd.h>
 #include <sys/wait.h>
@@ -75,8 +75,8 @@ int main() {
     
     return 0;
 }
-[24bcs179@mepcolinux EX1]$gcc LinearHierarchy2.c
-[24bcs179@mepcolinux EX1]$./a.out
+[24bcs154@mepcolinux EX1]$gcc LinearHierarchy2.c
+[24bcs154@mepcolinux EX1]$./a.out
 Process P2
 PID: 8786
 PPID: 8785
@@ -86,7 +86,7 @@ PID: 8787
 PPID: 8786
 Process P1
 PID: 8785
-[24bcs179@mepcolinux EX1]$cat TreeHierarchy.c
+[24bcs154@mepcolinux EX1]$cat TreeHierarchy.c
 #include <stdio.h>
 #include <unistd.h>
 #include <sys/wait.h>
@@ -121,14 +121,14 @@ int main() {
     
     return 0;
 }
-[24bcs179@mepcolinux EX1]$gcc TreeHierarchy.c
-[24bcs179@mepcolinux EX1]$./a.out
+[24bcs154@mepcolinux EX1]$gcc TreeHierarchy.c
+[24bcs154@mepcolinux EX1]$./a.out
 P4 Info: PID = 8974 | PPID = 8973
 P2 Info: PID = 8975 | PPID = 8973
 P3 Info: PID = 8976 | PPID = 8975
 P1 Info: PID = 8973
 
-[24bcs179@mepcolinux EX1]$cat Expression.c
+[24bcs154@mepcolinux EX1]$cat Expression.c
 #include <stdio.h>
 #include <unistd.h>
 #include <sys/types.h>  // Added for pid_t definition in C99 mode
@@ -178,8 +178,8 @@ int main()
    }
    return 0;
 }
-[24bcs179@mepcolinux EX1]$gcc Expression.c
-[24bcs179@mepcolinux EX1]$./a.out
+[24bcs154@mepcolinux EX1]$gcc Expression.c
+[24bcs154@mepcolinux EX1]$./a.out
 Enter a Number: 6
 
 Child Process
@@ -187,7 +187,7 @@ Sum of First 6 numbers = 21
 
 Parent Process 
 Sequence: 6 -> 3 -> 10 -> 5 -> 16 -> 8 -> 4 -> 2 -> 1
-[24bcs179@mepcolinux EX1]$cat own.c 
+[24bcs154@mepcolinux EX1]$cat own.c 
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
@@ -273,8 +273,8 @@ int main() {
     return 0;
 }
 
-[24bcs179@mepcolinux EX1]$gcc own.c 
-[24bcs179@mepcolinux EX1]$./a.out
+[24bcs154@mepcolinux EX1]$gcc own.c 
+[24bcs154@mepcolinux EX1]$./a.out
 P1 (Root) starting. PID: 10694
 P2 created. PID: 10695, Parent PID: 10694
 P3 created. PID: 10696, Parent PID: 10694
@@ -284,9 +284,9 @@ P7 created. PID: 10699, Parent PID: 10696
 P8 created. PID: 10700, Parent PID: 10697
 P6 created. PID: 10701, Parent PID: 10696
 P1 (Root) detected all children completed. Exiting.
-[24bcs179@mepcolinux EX1]$exit
+[24bcs154@mepcolinux EX1]$exit
 exit
 
 Script done on Friday 17 July 2026 03:25:57 PM IST
-[24bcs179@mepcolinux EX1]$
+[24bcs154@mepcolinux EX1]$
 
