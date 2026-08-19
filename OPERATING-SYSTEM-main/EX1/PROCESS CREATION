@@ -1,0 +1,292 @@
+Script started on Friday 17 July 2026 03:21:19 PM IST
+[?1034h[24bcs179@mepcolinux EX1]$cat LinearHierarchy.c
+#include <stdio.h>
+#include <unistd.h>
+#include <sys/wait.h>
+
+int main() {
+    pid_t child_pid = fork();
+
+    if (child_pid < 0) {
+        perror("Forking failed!\n");
+        return 1;
+    }
+
+    if (child_pid == 0) {
+        printf("Inside P2 (Child)\n");
+        printf("My PID is: %d\n", getpid());
+        printf("My Parent's PID is: %d\n", getppid());
+    } else {
+        wait(NULL); // Wait for P2 to finish
+        
+        printf("Inside P1 (Parent)\n");
+        printf("My PID is: %d\n", getpid());
+    }
+    
+    return 0;
+}
+[24bcs179@mepcolinux EX1]$gcc LinearHierarchy.c
+[24bcs179@mepcolinux EX1]$./a.out
+Inside P2 (Child)
+My PID is: 8637
+My Parent's PID is: 8636
+Inside P1 (Parent)
+My PID is: 8636
+[24bcs179@mepcolinux EX1]$cat LinearHierarchy2.c
+#include <stdio.h>
+#include <unistd.h>
+#include <sys/wait.h>
+
+int main() {
+    pid_t first_fork, second_fork;
+
+    first_fork = fork();
+
+    if (first_fork < 0) {
+        return 1;
+    }
+
+    if (first_fork == 0) {
+        // Inside P2
+        printf("Process P2\n");
+        printf("PID: %d\n", getpid());
+        printf("PPID: %d\n\n", getppid());
+
+        second_fork = fork();
+
+        if (second_fork < 0) {
+            return 1;
+        }
+
+        if (second_fork == 0) {
+            // Inside P3
+            printf("Process P3\n");
+            printf("PID: %d\n", getpid());
+            printf("PPID: %d\n", getppid());
+        } else {
+            wait(NULL); // waiting for P3
+        }
+    } else {
+        wait(NULL); // waiting for P2
+        
+        printf("Process P1\n");
+        printf("PID: %d\n", getpid());
+    }
+    
+    return 0;
+}
+[24bcs179@mepcolinux EX1]$gcc LinearHierarchy2.c
+[24bcs179@mepcolinux EX1]$./a.out
+Process P2
+PID: 8786
+PPID: 8785
+
+Process P3
+PID: 8787
+PPID: 8786
+Process P1
+PID: 8785
+[24bcs179@mepcolinux EX1]$cat TreeHierarchy.c
+#include <stdio.h>
+#include <unistd.h>
+#include <sys/wait.h>
+
+int main() {
+    pid_t f1, f2, f3;
+
+    f1 = fork();
+
+    if (f1 == 0) {
+        printf("P4 Info: PID = %d | PPID = %d\n", getpid(), getppid());
+    } else {
+        f2 = fork();
+
+        if (f2 == 0) {
+            printf("P2 Info: PID = %d | PPID = %d\n", getpid(), getppid());
+
+            f3 = fork();
+
+            if (f3 == 0) {
+                printf("P3 Info: PID = %d | PPID = %d\n", getpid(), getppid());
+            } else {
+                wait(NULL);
+            }
+        } else {
+            wait(NULL);
+            wait(NULL);
+            
+            printf("P1 Info: PID = %d\n", getpid());
+        }
+    }
+    
+    return 0;
+}
+[24bcs179@mepcolinux EX1]$gcc TreeHierarchy.c
+[24bcs179@mepcolinux EX1]$./a.out
+P4 Info: PID = 8974 | PPID = 8973
+P2 Info: PID = 8975 | PPID = 8973
+P3 Info: PID = 8976 | PPID = 8975
+P1 Info: PID = 8973
+
+[24bcs179@mepcolinux EX1]$cat Expression.c
+#include <stdio.h>
+#include <unistd.h>
+#include <sys/types.h>  // Added for pid_t definition in C99 mode
+#include <sys/wait.h>
+
+int main()
+{
+   int n, sum = 0;
+   int i;
+   pid_t pid;
+   
+   printf("Enter a Number: ");
+   scanf("%d", &n);
+   
+   pid = fork();
+   if (pid < 0)
+   {
+      printf("Fork failed\n");
+      return 1;
+   }
+   else if (pid == 0)
+   {
+      // Child process calculates the sum
+      for ( i = 1; i <= n; i++)
+      {
+         sum += i;
+      }
+      printf("\nChild Process\n");
+      printf("Sum of First %d numbers = %d \n", n, sum);
+   }
+   else
+   {
+      // Parent process prints the Collatz sequence
+      wait(NULL);
+      printf("\nParent Process \n");
+      printf("Sequence: ");
+      
+      while (n != 1)
+      {
+         printf("%d -> ", n); // Added arrow for readable sequence printing
+         if (n % 2 == 0)       // Fixed: Added '2' for checking even condition
+            n = n / 2;
+         else
+            n = 3 * n + 1;
+      }
+      printf("1\n"); // Prints the final '1' at the end of the sequence
+   }
+   return 0;
+}
+[24bcs179@mepcolinux EX1]$gcc Expression.c
+[24bcs179@mepcolinux EX1]$./a.out
+Enter a Number: 6
+
+Child Process
+Sum of First 6 numbers = 21 
+
+Parent Process 
+Sequence: 6 -> 3 -> 10 -> 5 -> 16 -> 8 -> 4 -> 2 -> 1
+[24bcs179@mepcolinux EX1]$cat own.c 
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/types.h>
+#include <sys/wait.h>
+
+int main() {
+    pid_t pid2, pid3, pid4, pid5, pid6, pid7, pid8;
+
+    printf("P1 (Root) starting. PID: %d\n", getpid());
+
+    pid2 = fork();
+
+    if (pid2 < 0) {
+        perror("Fork failed");
+        exit(1);
+    } 
+    else if (pid2 == 0) {
+        printf("P2 created. PID: %d, Parent PID: %d\n", getpid(), getppid());
+
+        pid4 = fork();
+
+        if (pid4 == 0) {
+            printf("P4 created. PID: %d, Parent PID: %d\n", getpid(), getppid());
+
+            pid8 = fork();
+
+            if (pid8 == 0) {
+                printf("P8 created. PID: %d, Parent PID: %d\n", getpid(), getppid());
+                exit(0);
+            }
+
+            wait(NULL);
+            exit(0);
+        }
+
+        pid5 = fork();
+
+        if (pid5 == 0) {
+            printf("P5 created. PID: %d, Parent PID: %d\n", getpid(), getppid());
+            exit(0);
+        }
+
+        wait(NULL);
+        wait(NULL);
+        exit(0);
+    } 
+    else {
+        pid3 = fork();
+
+        if (pid3 < 0) {
+            perror("Fork failed");
+            exit(1);
+        }
+        else if (pid3 == 0) {
+            printf("P3 created. PID: %d, Parent PID: %d\n", getpid(), getppid());
+
+            pid7 = fork();
+
+            if (pid7 == 0) {
+                printf("P7 created. PID: %d, Parent PID: %d\n", getpid(), getppid());
+                exit(0);
+            }
+
+            pid6 = fork();
+
+            if (pid6 == 0) {
+                printf("P6 created. PID: %d, Parent PID: %d\n", getpid(), getppid());
+                exit(0);
+            }
+
+            wait(NULL);
+            wait(NULL);
+            exit(0);
+        }
+
+        wait(NULL);
+	wait(NULL);
+        
+        printf("P1 (Root) detected all children completed. Exiting.\n");
+    }
+
+    return 0;
+}
+
+[24bcs179@mepcolinux EX1]$gcc own.c 
+[24bcs179@mepcolinux EX1]$./a.out
+P1 (Root) starting. PID: 10694
+P2 created. PID: 10695, Parent PID: 10694
+P3 created. PID: 10696, Parent PID: 10694
+P4 created. PID: 10697, Parent PID: 10695
+P5 created. PID: 10698, Parent PID: 10695
+P7 created. PID: 10699, Parent PID: 10696
+P8 created. PID: 10700, Parent PID: 10697
+P6 created. PID: 10701, Parent PID: 10696
+P1 (Root) detected all children completed. Exiting.
+[24bcs179@mepcolinux EX1]$exit
+exit
+
+Script done on Friday 17 July 2026 03:25:57 PM IST
+[24bcs179@mepcolinux EX1]$
+
